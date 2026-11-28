@@ -6,6 +6,7 @@ import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.PwmControl;
+import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.Components.Shooter.Turret;
 import org.firstinspires.ftc.teamcode.Math.ShooterCalculator;
@@ -24,25 +25,16 @@ public class TurretTest extends LinearOpMode {
         telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
         Hardware.ssh3.setPwmRange(new PwmControl.PwmRange(500,2500));
         Hardware.ssh4.setPwmRange(new PwmControl.PwmRange(500,2500));
-
+        Hardware.ssh3.setDirection(Servo.Direction.REVERSE);
+        Hardware.ssh4.setDirection(Servo.Direction.REVERSE);
         turret = new Turret();
         odo = new Odo();
         waitForStart();
         while (opModeIsActive()){
 
-            double a = x * Math.PI/180;
-            a %= (2.0 * Math.PI);
-            if (a < 0) a += (2.0 * Math.PI);
-            if (a > Math.PI) a = a - 2 * Math.PI;
-
-            double p = 0.5 + (a * 180/Math.PI) * 36/80 * 2/355;
-            p = Math.min(0.96, p);
-            p = Math.max(0.046, p);
-
             Hardware.ssh3.setPosition(x);
             Hardware.ssh4.setPosition(x);
-            odo.update();
-
+            //0.503
             telemetry.addData("X",Odo.getX());
             telemetry.addData("Y",Odo.getY());
             telemetry.addData("H",Odo.getHeading());

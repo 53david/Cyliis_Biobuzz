@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.OpModes.TestOpModes;
 
+
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
@@ -12,24 +13,27 @@ import org.firstinspires.ftc.teamcode.Wrappers.Odo;
 @Config
 @TeleOp
 public class ChassisTuner extends LinearOpMode {
-    public static double x = 0,y = 0,heading = 0;
-    public static boolean usePredictiveBreaking = true;
-    Odo odo;
     Chassis chassis;
+    public static double x,y,heading;
+    Odo odo;
     @Override
-    public void runOpMode(){
+    public void runOpMode() throws InterruptedException{
         Hardware.init(hardwareMap);
         telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
         chassis = new Chassis(Chassis.State.PID);
         odo = new Odo();
+        odo.reset();
         waitForStart();
-        while (opModeIsActive()){
-            chassis.setTargetPosition(x,y,heading,usePredictiveBreaking);
+        while(opModeIsActive()){
             chassis.update();
             odo.update();
-            telemetry.addData("X",Odo.predictedX);
-            telemetry.addData("Y",Odo.predictedY);
-            telemetry.addData("Heading",Odo.heading);
+            chassis.setTargetPosition(x,y,Math.toRadians(heading));
+            telemetry.addData("X",Odo.getX());
+            telemetry.addData("Target X",chassis.targetX);
+            telemetry.addData("Y",Odo.getY());
+            telemetry.addData("Target Y",chassis.targetY);
+            telemetry.addData("Heading",Odo.getHeading());
+            telemetry.update();
         }
     }
 }

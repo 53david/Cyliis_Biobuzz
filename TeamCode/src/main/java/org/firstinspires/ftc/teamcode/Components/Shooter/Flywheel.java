@@ -13,14 +13,14 @@ import org.firstinspires.ftc.teamcode.Wrappers.Hardware;
 
 @Config
 public class Flywheel {
-    public static double offset = 0;
+    public static double ratio = (double) 2 / 3;
+    public static double offset = 0,power = 1580;
     public DcMotorEx encoder,shoot1,shoot2;
-    public static double Kp = 0.0005;
-    public static double Ks = 0;
-    public static double Kv = 0.00041;
-    public static double shootPower = 0,idlePower = 1400;
-    public static double currentVelocity = 0,targetVelocity =0,prevVelocity = 0;
-    public static double x = 0;
+    public static double Kp = 0.00041;
+    public static double Ks = 0.07;
+    public static double Kv = 0.000255;
+    public static double shootPower = 0,idlePower = 1580;
+    public static double error = 0,currentVelocity = 0,targetVelocity =0,prevVelocity = 0;
     public enum State{
         IDLE(idlePower),
         SHOOT(shootPower);
@@ -30,20 +30,20 @@ public class Flywheel {
         }
 
     }
-    public static double errorThreshold = 60;
+    public static double errorThreshold = 20;
     public State state = State.SHOOT;
     public static double rpm = 0;
     public Flywheel(){
         encoder = Hardware.mch3;
         shoot1 = Hardware.mch1;
         shoot2 = Hardware.mch0;
-
-        shoot1.setDirection(DcMotorEx.Direction.REVERSE);
-        shoot2.setDirection(DcMotorEx.Direction.FORWARD);
+        shoot2.setDirection(DcMotorEx.Direction.REVERSE);
+        shoot1.setDirection(DcMotorEx.Direction.FORWARD);
     }
     public void update(){
         targetVelocity = state.power;
-        currentVelocity = encoder.getVelocity();
+        currentVelocity = (encoder.getVelocity()/28) * 60 * ratio;
+        error = targetVelocity-currentVelocity;
         updateState();
         updatePower();
         updateHardware();
@@ -64,7 +64,7 @@ public class Flywheel {
         State.IDLE.power = idlePower;
     }
     private void updateHardware(){
-        rpm = Kv * state.power + (state.power-currentVelocity) * Kp;
+        rpm = Kv * state.power + error * Kp + Ks;
         shoot1.setPower(rpm * Voltage);
         shoot2.setPower(rpm * Voltage);
 

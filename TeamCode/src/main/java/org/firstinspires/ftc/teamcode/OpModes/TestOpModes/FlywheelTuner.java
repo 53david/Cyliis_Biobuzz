@@ -28,7 +28,6 @@ public class FlywheelTuner extends LinearOpMode {
         flywheel = new Flywheel();
         flywheel.setState(Flywheel.State.IDLE);
         turret = new Turret();
-        turret.setState(Turret.State.RED);
         odo = new Odo();
         waitForStart();
         while (opModeIsActive()){

@@ -4,6 +4,7 @@ import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.PwmControl;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.ServoImplEx;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.Math.ShooterCalculator;
 import org.firstinspires.ftc.teamcode.Wrappers.Hardware;
@@ -11,20 +12,20 @@ import org.firstinspires.ftc.teamcode.Wrappers.Odo;
 
 @Config
 public class Turret {
-    ServoImplEx servo1,servo2;
     public static double x = 0;
-    public static double a = 0;
-    public static double minAngleLimit = 0.057, maxAngleLimit = 0.955;
-    public static double blueX = 1370,blueY = 1400;
-    public static double redX = 1195,redY = -1320;
-    public static double offsetUpX = 860, offsetDownX = 0;
+    ServoImplEx servo1,servo2;
+    public static double minAngleLimit = 0.06, maxAngleLimit = 0.944;
+    public static double redX = 1220,redY = -1320;
+    public static double offsetUpX = 900-20, offsetDownX = 0;
     public static double offsetUpY = 0, offsetDownY = 0;
     public double targetAngle = 0,rAngle = 0;
     public double targetPosition = 0.5;
     public boolean pause = false;
-    public double maxAngle = Math.toRadians(394);
+    public double maxAngle = Math.toRadians(405.715);
     public static double dx = 0, tx =0;
     public static double dy = 0, ty = 0;
+    ElapsedTime timer;
+    double prevPosition=0;
     public enum HiveState{
         UP(offsetUpX,offsetUpY),
         DOWN(offsetDownX,offsetDownY);
@@ -34,22 +35,12 @@ public class Turret {
             this.offsetY = offsetY;
         }
     }
-    public enum State{
-        RED(redX,redY),
-        BLUE(blueX,blueY),
-        IDLE;
-        double x,y;
-        State(){
 
-        }
-        State(double x,double y){
-            this.x = x;
-            this.y = y;
-        }
-    }
-    public static State state = State.BLUE;
     public static HiveState hiveState = HiveState.UP;
     public Turret() {
+
+        timer=new ElapsedTime();
+        timer.startTime();
         servo1 = Hardware.ssh3;
         servo2 = Hardware.ssh4;
 
@@ -84,33 +75,31 @@ public class Turret {
         targetPosition = Math.max(minAngleLimit, targetPosition);
         targetPosition = Math.min(maxAngleLimit, targetPosition);
 
+
+        if(Math.abs(prevPosition-targetPosition)>0.4 && timer.seconds()>0.5){timer.reset();
         servo1.setPosition(targetPosition + x);
         servo2.setPosition(targetPosition - x);
+        }
+        else if(Math.abs(prevPosition-targetPosition)<=0.4){
+            servo1.setPosition(targetPosition + x);
+            servo2.setPosition(targetPosition - x);
+        }
+
+
+        prevPosition=targetPosition;
 
     }
-
     private void updateAngle() {
-        dx = (state.x + hiveState.offsetX) - ShooterCalculator.x;
-        dy = (state.y + hiveState.offsetY) - ShooterCalculator.y;
+        dx = (redX + hiveState.offsetX) - ShooterCalculator.x;
+        dy = (redY + hiveState.offsetY) - ShooterCalculator.y;
         targetAngle = Math.atan2(dy, dx);
 
     }
     public void updateState(){
-        switch (state){
-            case IDLE:
-                pause = true;
-                break;
-            case BLUE:
-            case RED:
-                pause = false;
-                break;
-        }
         if (Odo.getX() > 1680) hiveState=HiveState.UP;
         else hiveState = HiveState.DOWN;
     }
     public void updateTargetPos(){
-        State.RED.x = redX; State.RED.y = redY;
-        State.BLUE.x = blueX; State.BLUE.y = blueY;
         HiveState.UP.offsetX = offsetUpX;
         HiveState.UP.offsetY = offsetUpY;
         HiveState.DOWN.offsetX = offsetDownX;
@@ -122,20 +111,14 @@ public class Turret {
         return angle;
 
     }
-    public void setState(State state){
-        Turret.state = state;
-    }
-    public State getState(){
-        return state;
-    }
     public HiveState getHiveState(){
         return hiveState;
     }
     public static double getTargetX(){
-        return state.x + hiveState.offsetX;
+        return redX + hiveState.offsetX;
     }
 
     public static double getTargetY(){
-        return state.y;
+        return redY;
     }
 }

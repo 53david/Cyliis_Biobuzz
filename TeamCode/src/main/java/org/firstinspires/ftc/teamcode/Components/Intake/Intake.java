@@ -6,8 +6,11 @@ import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.util.ElapsedTime;
 @Config
 public class Intake {
-    ElapsedTime timer;
+    public boolean intakeWhileShooting = false;
+    ElapsedTime timer, storageTimer;
     public ActiveIntake activeIntake;
+    public StorageLed led;
+    public static double storageThreshold =0.25;
     public Transfer transfer;
     public Pitch pitch;
     public Storage storage;
@@ -27,13 +30,15 @@ public class Intake {
     }
     public State state;
     public Intake(){
-        timer = new ElapsedTime();
         state = State.IDLE;
+        timer = new ElapsedTime();
+        storageTimer = new ElapsedTime();
         activeIntake = new ActiveIntake();
         transfer = new Transfer();
         pitch = new Pitch();
         storage = new Storage();
         ramp = new Ramp();
+        led = new StorageLed();
     }
     public void update(){
         stateUpdate();
@@ -41,17 +46,21 @@ public class Intake {
         transfer.update();
         pitch.update();
         storage.update();
-
-        if (state != State.SHOOT) timer.reset();
+        ramp.update();
+        led.update();
     }
     public void stateUpdate(){
         switch (state){
             case IDLE:
                 activeIntake.setState(ActiveIntake.State.IDLE);
-                transfer.setState(Transfer.State.IDLE);
+                if(storageTimer.seconds()<storageThreshold && storage.getState()!= Storage.State.READY_FOR_TRANSFER) transfer.setState(Transfer.State.ACTIVE);
+                    else transfer.setState(Transfer.State.IDLE);
+                if (transfer.getState() == Transfer.State.IDLE)timer.reset();
                 pitch.setState(Pitch.State.IDLE);
                 break;
             case INTAKE:
+                storageTimer.reset();
+                timer.reset();
                 activeIntake.setState(ActiveIntake.State.INTAKE);
                 if (!Pitch.isOptimal()) transfer.setState(Transfer.State.IDLE);
                 else transfer.setState(Transfer.State.ACTIVE);
@@ -60,22 +69,25 @@ public class Intake {
             case REVERSE:
                 activeIntake.setState(ActiveIntake.State.REVERSE);
                 transfer.setState(Transfer.State.IDLE);
-                pitch.setState(Pitch.State.IDLE);
+                pitch.setState(Pitch.State.IDLE); timer.reset();
                 break;
             case SHOOT:
+                led.setState(StorageLed.State.SHOOT);
                 if (pitch.getState() != Pitch.State.SHOOT) {transfer.setState(Transfer.State.IDLE); timer.reset();}
                 else if (pitch.getState() == Pitch.State.SHOOT) {transfer.setState(Transfer.State.SHOOT);}
-                if (timer.seconds()>0.45 && !gm1.a) state = state.nextState;
+                if (timer.seconds()>0.75 && !gm1.a) state = state.nextState;
                 if (pitch.getState() != Pitch.State.GOING_SHOOT && pitch.getState()!= Pitch.State.SHOOT) pitch.setState(Pitch.State.GOING_SHOOT);
-                if (gm1.right_bumper)activeIntake.setState(ActiveIntake.State.SHOOT);
+                if (gm1.right_bumper || intakeWhileShooting)activeIntake.setState(ActiveIntake.State.SHOOT);
                 else activeIntake.setState(ActiveIntake.State.IDLE);
                 break;
         }
         if (storage.getState()== Storage.State.READY_FOR_TRANSFER && state != State.SHOOT){
             transfer.setState(Transfer.State.IDLE);
+            led.setState(StorageLed.State.READY_FOR_TRANSFER);
             if (pitch.getState() != Pitch.State.GOING_SHOOT && pitch.getState()!= Pitch.State.SHOOT)
                 pitch.setState(Pitch.State.GOING_SHOOT);
         }
+        else if (state!=State.SHOOT && storage.getState()!= Storage.State.READY_FOR_TRANSFER) led.setState(StorageLed.State.IDLE);
 
     }
     public void setState(State state){

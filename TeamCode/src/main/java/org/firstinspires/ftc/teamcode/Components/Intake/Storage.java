@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.Components.Intake;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DigitalChannel;
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -7,7 +8,10 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.Wrappers.Hardware;
 
+@Config
 public class Storage {
+
+    public static double tresholdBB=0.15;
     DigitalChannel sensor1,sensor2,sensor3,sensor4;
     boolean slot1,slot2,slot3,slot4;
     ElapsedTime timer;
@@ -31,7 +35,7 @@ public class Storage {
         slot2 = !sensor2.getState();
         slot3 = !sensor3.getState();
         slot4 = !sensor4.getState();
-        if(slot1 && slot2 && timer.seconds()>0.2) state = State.READY_FOR_TRANSFER;
+        if(slot1 && slot2 && timer.seconds()>tresholdBB) state = State.READY_FOR_TRANSFER;
         else if (!slot1 || !slot2){timer.reset(); state=State.NO_POLLEN;}
     }
     public void setState(State state){

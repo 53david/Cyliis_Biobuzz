@@ -32,7 +32,7 @@ public class ActiveIntake {
     public ActiveIntake(){
         state = State.IDLE;
         this.motor = Hardware.mch2;
-        motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
     }
     public void update(){
@@ -61,7 +61,7 @@ public class ActiveIntake {
     }
     private void updateHardware(){
         if (current>8) stall = true;
-        if (current<8 && prevCurrent<6.2) stall = false;
+        if (current<7.5 && prevCurrent<6.5) stall = false;
         motor.setPower(state.power);
     }
     public void setState(State state){

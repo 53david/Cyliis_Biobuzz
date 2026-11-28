@@ -46,6 +46,7 @@ public class Odo {
     public static double getVelY(){
         return yVelocity;
     }
+
     public void reset() {
         offsetX = 0; offsetY = 0;
         pp.setPosition(new Pose2D(MM,0,0,RADIANS,0));
@@ -76,12 +77,12 @@ public class Odo {
         return Math.hypot(pp.getVelX(MM),pp.getVelY(MM));
     }
 
-    public static void setPosition(org.firstinspires.ftc.teamcode.Robot.Pose2D pose2D){
+    public void setPosition(org.firstinspires.ftc.teamcode.Robot.Pose2D pose2D){
         pp.setPosX(pose2D.x,MM);
         pp.setPosY(pose2D.y,MM);
         pp.setHeading(pose2D.heading,RADIANS);
     }
-    public static void setPosition(double posX,double posY,double h){
+    public void setPosition(double posX,double posY,double h){
         pp.setPosX(posX,MM);
         pp.setPosY(posY,MM);
         pp.setHeading(h,RADIANS);

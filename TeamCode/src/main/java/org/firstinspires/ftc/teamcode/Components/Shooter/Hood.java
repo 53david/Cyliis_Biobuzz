@@ -13,10 +13,10 @@ import org.firstinspires.ftc.teamcode.Wrappers.Hardware;
 @Config
 public class Hood {
     ServoImplEx servo;
-    public static double minPos = 0.05;
-    public static double k = -0.00002,offset = 0;
+    public static double minPos = 0.48,offset = 0;
+    public static double k =0.0000000;
     public static double x = 0;
-    public static double idlePos = 0.12,shootPos = 0, pos = 0.42,maxPos = 0.35;
+    public static double idlePos = 0.12,shootPos = 0, pos = 0.25,maxPos = 0.89;
     public enum State{
         PAUSE(pos),
         IDLE(idlePos),
@@ -44,11 +44,9 @@ public class Hood {
             case PAUSE:
                 break;
             case IDLE:
-                idlePos = Range.clip(ShooterCalculator.getHoodAngle() + minPos
-                        ,minPos,maxPos);
+                idlePos = Range.clip(ShooterCalculator.getHoodAngle() + minPos + offset ,minPos,maxPos);
             case SHOOT:
-                shootPos = Range.clip(ShooterCalculator.getHoodAngle() + minPos
-                        - k*(Flywheel.currentVelocity- Flywheel.targetVelocity),minPos,maxPos);
+                shootPos = Range.clip(ShooterCalculator.getHoodAngle() + minPos + offset- k*(Flywheel.targetVelocity - Flywheel.currentVelocity),minPos,maxPos);
                 break;
         }
     }

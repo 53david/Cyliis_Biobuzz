@@ -20,10 +20,9 @@ public class Chassis{
         DRIVE , PID;
     }
     public State state;
-    public boolean usePredictiveBreaking = true;
     CRServo frontLeft,frontRight,backLeft,backRight;
     public static boolean stop = false;
-    public  double targetX , targetY ,x=0 ,y=0,multiplier = 1.1;
+    public  double targetX , targetY ,x=0 ,y=0;
     public static double targetHeading;
     public static double error;
     double rotation,heading;
@@ -32,8 +31,8 @@ public class Chassis{
     public static double lateralMultiplier=1.5;
     public static  double realHeading;
 
-    public static double kp=0.0065 , ki=0, kd=0;
-    public static double KP=1 , KI=0, KD=0.1;
+    public static double kp=-0.004, ki=0, kd=0;
+    public static double KP=1.4 , KI=0, KD=0.1;
     public PIDController controllerX=new PIDController(kp, 0, kd);
     public PIDController controllerY=new PIDController(kp, 0, kd);
     public PIDController controllerHeading=new PIDController(KP, 0, KD);
@@ -94,10 +93,10 @@ public class Chassis{
         double backLeftPower = (y - x + rx) / denominator;
         double frontRightPower = (y - x - rx) / denominator;
         double backRightPower = (y + x - rx) / denominator;
-        frontLeft.setPower(frontLeftPower * multiplier);
-        backLeft.setPower(backLeftPower * multiplier);
-        frontRight.setPower(frontRightPower * multiplier);
-        backRight.setPower(backRightPower * multiplier);
+        frontLeft.setPower(frontLeftPower);
+        backLeft.setPower(backLeftPower);
+        frontRight.setPower(frontRightPower);
+        backRight.setPower(backRightPower);
 
     }
     public void setTargetPosition(double x , double y , double heading)
@@ -106,7 +105,6 @@ public class Chassis{
         targetY=y;
         targetHeading=heading-Math.floor((heading/ (Math.PI*2)))*Math.PI*2;
         usingTargetHeading=true;
-        usePredictiveBreaking = true;
 
     }
 
@@ -116,7 +114,6 @@ public class Chassis{
         this.targetY=targetY;
         rotation=targetHeading;
         usingTargetHeading=false;
-        usePredictiveBreaking = true;
     }
     public void setTargetSpecialPosition(Pose2D position)
     {
@@ -124,7 +121,6 @@ public class Chassis{
         this.targetY=position.y;
         rotation=targetHeading;
         usingTargetHeading=false;
-        usePredictiveBreaking = true;
     }
     public void setTargetPosition(Pose2D position)
     {
@@ -132,45 +128,9 @@ public class Chassis{
         targetY=position.y;
         targetHeading=position.heading;
         usingTargetHeading=true;
-        usePredictiveBreaking = true;
-    }
-    public void setTargetPosition(double x , double y , double heading, boolean usePredictiveBreaking)
-    {
-        targetX=x;
-        targetY=y;
-        targetHeading=heading-Math.floor((heading/ (Math.PI*2)))*Math.PI*2;
-        usingTargetHeading=true;
-        this.usePredictiveBreaking = usePredictiveBreaking;
-
 
     }
 
-    public void setTargetSpecialPosition(double targetX , double targetY , double targetHeading,boolean usePredictiveBreaking)
-    {
-        this.targetX=targetX;
-        this.targetY=targetY;
-        rotation=targetHeading;
-        usingTargetHeading=false;
-        this.usePredictiveBreaking = usePredictiveBreaking;
-
-    }
-    public void setTargetSpecialPosition(Pose2D position, boolean usePredictiveBreaking)
-    {
-        this.targetX=position.x;
-        this.targetY=position.y;
-        rotation=targetHeading;
-        usingTargetHeading=false;
-        this.usePredictiveBreaking = usePredictiveBreaking;
-
-    }
-    public void setTargetPosition(Pose2D position, boolean usePredictiveBreaking)
-    {
-        targetX=position.x;
-        targetY=position.y;
-        targetHeading=position.heading;
-        usingTargetHeading=true;
-        this.usePredictiveBreaking = usePredictiveBreaking;
-    }
     public void setHeadingPIDCoefficients(double Kp, double Ki, double Kd){
         KP = Kp;
         KI = Ki;
@@ -213,18 +173,9 @@ public class Chassis{
         if (Double.isNaN(Odo.x) || Double.isNaN(Odo.y) || Double.isNaN(Odo.heading)) {
             return;
         }
-        double posX, posY;
-        if (usePredictiveBreaking){
-            posX = Odo.predictedX;
-            posY = Odo.predictedY;
-        }
-        else {
-            posX = Odo.x;
-            posY = Odo.y;
-        }
 
-        x = controllerX.calculate(targetX, posX);
-        y = -controllerY.calculate(targetY, posY);
+        x = controllerX.calculate(targetX, Odo.predictedX);
+        y = -controllerY.calculate(targetY, Odo.predictedY);
 
         heading = Odo.getHeading();
         if (heading < 0) realHeading = Math.abs(heading);
@@ -234,7 +185,7 @@ public class Chassis{
         if (Math.abs(error) > Math.PI) {
             error = -Math.signum(error) * (2 * Math.PI - Math.abs(error));
         }
-        rotation = controllerHeading.calculate(error, 0.0);
+        rotation = controllerHeading.calculate(0, error);
 
         setTargetVector(y * Math.cos(-heading) - x * Math.sin(-heading), y * Math.sin(-heading) + x * Math.cos(-heading), rotation);
     }

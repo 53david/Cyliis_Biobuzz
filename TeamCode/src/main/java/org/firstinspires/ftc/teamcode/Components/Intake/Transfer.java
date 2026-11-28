@@ -3,7 +3,6 @@ package org.firstinspires.ftc.teamcode.Components.Intake;
 import static org.firstinspires.ftc.teamcode.Wrappers.Hardware.Voltage;
 
 import com.acmerobotics.dashboard.config.Config;
-import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
@@ -13,7 +12,7 @@ import org.firstinspires.ftc.teamcode.Wrappers.Hardware;
 public class Transfer {
     public DcMotorEx motor;
 
-    public static double intakePower = 1, reversePower = -1, shootPower = 0.95, idlePower = 0;
+    public static double intakePower = 1, reversePower = -1, shootPower = 0.435, idlePower = 0;
     public static double Ks = 0;
     public enum State{
         ACTIVE(intakePower),
@@ -56,9 +55,12 @@ public class Transfer {
         State.SHOOT.power = shootPower;
     }
     private void updateHardware(){
-        motor.setPower(state.power);
+        motor.setPower(state.power * Voltage);
     }
     public void setState(State state){
         this.state = state;
+    }
+    public State getState(){
+        return state;
     }
 }
