@@ -49,7 +49,7 @@ public class Shooter {
                 flyWheel.setState(Flywheel.State.SHOOT);
                 hood.setState(Hood.State.SHOOT);
                 if (Pitch.state != Pitch.State.SHOOT) timer.reset();
-                if (timer.seconds() > 0.45 && !gm1.a) state = State.ACTIVE;
+                if (timer.seconds() > 0.75 && !gm1.a) state = State.ACTIVE;
                 break;
         }
 

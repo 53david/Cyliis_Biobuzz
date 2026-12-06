@@ -39,13 +39,13 @@ public class ParkAuto {
         goingFlower1 = new Node("goingFlower1");
         goingFlower2 = new Node("goingFlower2");
         park = new Node("park");
-        currentNode = shoot;
+        currentNode = park;
         shoot.addConditions(
                 ()->{
                     chassis.setTargetPosition(shootPos);
                     if (shooter.getState()!= Shooter.State.SHOOT)shooter.setState(Shooter.State.ACTIVE);
                     if (!chassis.inPosition(120,120,0.1)) intake.setState(Intake.State.IDLE);
-                    else if (chassis.inPosition(120,120,0.1) && !hasShot && globalTimer.seconds()>5) {
+                    else if (chassis.inPosition(120,120,0.1) && !hasShot && globalTimer.seconds()>8.5) {
                         intake.setState(Intake.State.SHOOT);
                         shooter.setState(Shooter.State.SHOOT);
                         hasShot = true;

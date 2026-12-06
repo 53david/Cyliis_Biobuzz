@@ -14,9 +14,9 @@ import org.firstinspires.ftc.teamcode.Wrappers.Odo;
 public class Turret {
     public static double x = 0;
     ServoImplEx servo1,servo2;
-    public static double minAngleLimit = 0.06, maxAngleLimit = 0.944;
-    public static double redX = 1220,redY = -1320;
-    public static double offsetUpX = 900-20, offsetDownX = 0;
+    public static double minAngleLimit = 0.058, maxAngleLimit = 0.946;
+    public static double redX = 1220,redY = -1300;
+    public static double offsetUpX = 840, offsetDownX = 0;
     public static double offsetUpY = 0, offsetDownY = 0;
     public double targetAngle = 0,rAngle = 0;
     public double targetPosition = 0.5;

@@ -10,7 +10,7 @@ public class Intake {
     ElapsedTime timer, storageTimer;
     public ActiveIntake activeIntake;
     public StorageLed led;
-    public static double storageThreshold =0.25;
+    public static double storageThreshold =0.3;
     public Transfer transfer;
     public Pitch pitch;
     public Storage storage;

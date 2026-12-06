@@ -14,10 +14,10 @@ import org.firstinspires.ftc.teamcode.Wrappers.Hardware;
 @Config
 public class Flywheel {
     public static double ratio = (double) 2 / 3;
-    public static double offset = 0,power = 1580;
+    public static double offset = 10,power = 1580;
     public DcMotorEx encoder,shoot1,shoot2;
-    public static double Kp = 0.00041;
-    public static double Ks = 0.07;
+    public static double Kp = 0.000355;
+    public static double Ks = 0.05;
     public static double Kv = 0.000255;
     public static double shootPower = 0,idlePower = 1580;
     public static double error = 0,currentVelocity = 0,targetVelocity =0,prevVelocity = 0;

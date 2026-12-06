@@ -39,7 +39,7 @@ public class SoloAuto {
     public static Pose2D goingFlower1Pos = new Pose2D(1040,-470,-Math.PI/2);
     public static Pose2D goingFlower2Pos = new Pose2D(3050,-1030,0);
     public static Pose2D flower1Pos =  new Pose2D(1040,-140,-Math.PI/2);
-    public static Pose2D flower2Pos = new Pose2D(3103,-1020,0);
+    public static Pose2D flower2Pos = new Pose2D(3110,-1020,0);
     public static Pose2D parkPos = new Pose2D(2850,-200,Math.PI/2);
 
     public static Pose2D afterGardenPosition = new Pose2D(200 , -100 , 0.2);
@@ -216,17 +216,17 @@ public class SoloAuto {
                 ()->{
                     hasShot = false;
                     chassis.setTargetPosition(flower2Pos);
-                    if (!chassis.inPosition(40,40,0.1) || Math.abs(Odo.getVelX())>25 || Math.abs(Odo.getVelY())>25){
+                    if (!chassis.inPosition(60,60,0.1) || Math.abs(Odo.getVelX())>45 || Math.abs(Odo.getVelY())>45){
                         timer.reset();
                         intake.setState(Intake.State.INTAKE);
                     }
                     else {Chassis.kp = -0.004;
-                        if (Math.abs(Odo.getVelX())<25 && Math.abs(Odo.getVelY())<25){intake.intakeWhileShooting = true; intake.setState(Intake.State.SHOOT);}
+                        if (Math.abs(Odo.getVelX())<45 && Math.abs(Odo.getVelY())<45){intake.intakeWhileShooting = true; intake.setState(Intake.State.SHOOT);}
                     }
 
                 },
                 ()->{
-                    if (timer.seconds()>3){
+                    if (timer.seconds()>4){
                         timer.reset();
                         return true;
                     }
