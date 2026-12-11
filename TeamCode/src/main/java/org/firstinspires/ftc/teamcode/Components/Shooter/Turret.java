@@ -15,8 +15,8 @@ public class Turret {
     public static double x = 0;
     ServoImplEx servo1,servo2;
     public static double minAngleLimit = 0.058, maxAngleLimit = 0.946;
-    public static double redX = 1220,redY = -1300;
-    public static double offsetUpX = 840, offsetDownX = 0;
+    public static double redX = 1200,redY = -1300;
+    public static double offsetUpX = 850, offsetDownX = 0;
     public static double offsetUpY = 0, offsetDownY = 0;
     public double targetAngle = 0,rAngle = 0;
     public double targetPosition = 0.5;
@@ -72,26 +72,30 @@ public class Turret {
         rAngle += minAngleLimit;
         targetPosition = rAngle;
 
-        targetPosition = Math.max(minAngleLimit, targetPosition);
+        targetPosition = Math.max(minAngleLimit + 0.025, targetPosition);
         targetPosition = Math.min(maxAngleLimit, targetPosition);
 
-
-        if(Math.abs(prevPosition-targetPosition)>0.4 && timer.seconds()>0.5){timer.reset();
+        if(Math.abs(prevPosition-targetPosition)>0.5 && timer.seconds()>0.25){timer.reset();
         servo1.setPosition(targetPosition + x);
         servo2.setPosition(targetPosition - x);
         }
-        else if(Math.abs(prevPosition-targetPosition)<=0.4){
+        else if(Math.abs(prevPosition-targetPosition)<=0.5){
             servo1.setPosition(targetPosition + x);
             servo2.setPosition(targetPosition - x);
         }
-
 
         prevPosition=targetPosition;
 
     }
     private void updateAngle() {
-        dx = (redX + hiveState.offsetX) - ShooterCalculator.x;
-        dy = (redY + hiveState.offsetY) - ShooterCalculator.y;
+        if (hiveState == HiveState.UP) {
+            dx = (redX + hiveState.offsetX - 60) - ShooterCalculator.x;
+            dy = (redY + hiveState.offsetY) - ShooterCalculator.y;
+        }
+        else {
+            dx = (redX + hiveState.offsetX + 60) - ShooterCalculator.x;
+            dy = (redY + hiveState.offsetY) - ShooterCalculator.y;
+        }
         targetAngle = Math.atan2(dy, dx);
 
     }

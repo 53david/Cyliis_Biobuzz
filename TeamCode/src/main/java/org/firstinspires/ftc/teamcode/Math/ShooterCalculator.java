@@ -10,43 +10,43 @@ import org.firstinspires.ftc.teamcode.Wrappers.Odo;
 public class ShooterCalculator {
     ElapsedTime timer;
     public static double[]v = {
+            1440,
+            1440,
+            1440,
+            1440,
+            1440,
+            1460,
+            1485,
+            1470,
+            1480,
             1500,
-            1500,
-            1500,
-            1540,
-            1540,
-            1540,
-            1540,
+            1520,
             1560,
-            1580,
-            1590,
-            1590,
+            1560,
             1600,
             1600,
-            1640,
-            1650,
-            1660,
-            1680,
-            1680,
+            1620,
+            1620,
+            1620,
     };
 
     public static double[]h = {
-            0.06,
-            0.06,
-            0.06,
-            0.06,
-            0.07,
+            0,
+            0,
+            0,
+            0,
+            0.005,
+            0.03,
             0.1,
+            0.1,
+            0.12,
+            0.13,
+            0.145,
             0.15,
-            0.205,
-            0.23,
-            0.24,
-            0.24,
-            0.255,
-            0.27,
-            0.28,
-            0.3,
-            0.31,
+            0.15,
+            0.167,
+            0.175,
+            0.2,
             0.33,
             0.33,
             0.33,
@@ -63,19 +63,19 @@ public class ShooterCalculator {
     public void update(){
 
 
-        //hoodAngle = Math.PI/2 - (getHoodAngle() * Math.PI*2) * 3 - 5 * Math.PI/180;
+       // hoodAngle = Math.PI/2 - (getHoodAngle() * Math.PI*2) * 3 - 5 * Math.PI/180;
 
-        //ax = (Odo.xRobotVelocity-Odo.prevVelX)/lt;
+       // ax = (Odo.xRobotVelocity-Odo.prevVelX)/lt;
         //ay = (Odo.yRobotVelocity-Odo.prevVelY)/lt;
 
         targetX = Turret.getTargetX();
         targetY = Turret.getTargetY();
 
-        x = Odo.x + (Odo.xRobotVelocity * t);//+ (ax * (t * t)/2);
-        y = Odo.y + (Odo.yRobotVelocity * t);// + (ay * (t * t)/2);
+        x = Odo.x + (Odo.xRobotVelocity * t) ;//+ (ax * (t * t)/2);
+        y = Odo.y + (Odo.yRobotVelocity * t) ;//+ (ay * (t * t)/2);
 
         distance = Math.sqrt((targetX - x)*(targetX - x) + (targetY - y)*(targetY - y));
-        //t = distance/((Flywheel.getAngularVelocity() * 72) * Math.cos(hoodAngle));
+       // t = distance/((Flywheel.getAngularVelocity() * 72) * Math.cos(hoodAngle));
 
 
     }

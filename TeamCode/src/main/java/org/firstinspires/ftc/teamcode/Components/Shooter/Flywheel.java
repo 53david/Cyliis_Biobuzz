@@ -4,9 +4,8 @@ package org.firstinspires.ftc.teamcode.Components.Shooter;
 import static org.firstinspires.ftc.teamcode.Wrappers.Hardware.Voltage;
 
 import com.acmerobotics.dashboard.config.Config;
-import com.qualcomm.robotcore.hardware.DcMotor;
+
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
 import org.firstinspires.ftc.teamcode.Math.ShooterCalculator;
 import org.firstinspires.ftc.teamcode.Wrappers.Hardware;
@@ -14,11 +13,11 @@ import org.firstinspires.ftc.teamcode.Wrappers.Hardware;
 @Config
 public class Flywheel {
     public static double ratio = (double) 2 / 3;
-    public static double offset = 10,power = 1580;
+    public static double offset = 0,power = 1580;
     public DcMotorEx encoder,shoot1,shoot2;
-    public static double Kp = 0.000355;
-    public static double Ks = 0.05;
-    public static double Kv = 0.000255;
+    public static double Kp = 0.0007;
+    public static double Ks = 0.04;
+    public static double Kv = 0.000295;
     public static double shootPower = 0,idlePower = 1580;
     public static double error = 0,currentVelocity = 0,targetVelocity =0,prevVelocity = 0;
     public enum State{
@@ -64,7 +63,7 @@ public class Flywheel {
         State.IDLE.power = idlePower;
     }
     private void updateHardware(){
-        rpm = Kv * state.power + error * Kp + Ks;
+        rpm = Kv * state.power + error * Kp + Ks*Math.signum(error);
         shoot1.setPower(rpm * Voltage);
         shoot2.setPower(rpm * Voltage);
 

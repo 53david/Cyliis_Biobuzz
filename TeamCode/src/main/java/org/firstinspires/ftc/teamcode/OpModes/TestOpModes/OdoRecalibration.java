@@ -14,6 +14,7 @@ public class OdoRecalibration extends LinearOpMode {
         waitForStart();
         while (opModeIsActive() && !isStopRequested()) {
             Hardware.pp.recalibrateIMU();
+            Hardware.pp.resetPosAndIMU();
             requestOpModeStop();
         }
     }

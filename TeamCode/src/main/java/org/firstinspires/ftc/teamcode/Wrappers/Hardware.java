@@ -13,7 +13,7 @@ import com.qualcomm.robotcore.hardware.configuration.typecontainers.MotorConfigu
 @Config
 public class Hardware {
     public static double Voltage = 1;
-    public static double x = 12.9;
+    public static double x = 12;
     public static double k = 1;
     public static Gamepad gm1,gm2,prevgm1,prevgm2;
     public static DcMotorEx mch0, mch1, mch2, mch3;
