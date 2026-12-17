@@ -72,7 +72,7 @@ public class Turret {
             return;
         }
         rAngle = targetAngle;
-        rAngle -= pp.getHeading(AngleUnit.RADIANS);
+        rAngle -= Odo.getHeading();
         rAngle = normalizeRadians(rAngle);
         rAngle /= maxAngle;
         rAngle += minAngleLimit;
@@ -81,7 +81,7 @@ public class Turret {
         targetPosition = Math.max(minAngleLimit, targetPosition);
         targetPosition = Math.min(maxAngleLimit, targetPosition);
 
-        if(Math.abs(prevPosition-targetPosition)>0.5 && timer.seconds()>0.35){timer.reset();
+        if(Math.abs(prevPosition-targetPosition)>0.5 && timer.seconds()>0.5){timer.reset();
         servo1.setPosition(targetPosition + x);
         servo2.setPosition(targetPosition - x);
         }

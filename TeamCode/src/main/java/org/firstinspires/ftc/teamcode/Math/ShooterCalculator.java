@@ -56,7 +56,7 @@ public class ShooterCalculator {
 
     };
     public double targetX = 0,targetY = 0;
-    public static double ax = 0, ay = 0, t = 0.3,lt = 0,distance = 1,x,y;
+    public static double ax = 0, ay = 0, t = 0.175,lt = 0,distance = 1,x,y;
     public ShooterCalculator(){
         timer = new ElapsedTime();
         timer.startTime();
@@ -73,8 +73,8 @@ public class ShooterCalculator {
         targetX = Turret.getTargetX();
         targetY = Turret.getTargetY();
 
-        x = pp.getPosX(DistanceUnit.MM) + pp.getVelX(DistanceUnit.MM) * t;
-        y = pp.getPosY(DistanceUnit.MM) + pp.getVelY(DistanceUnit.MM) * t;
+        x = Odo.x + Odo.getVelX() * t;
+        y = Odo.y + Odo.getVelY() * t;
 
         distance = Math.sqrt((targetX - x)*(targetX - x) + (targetY - y)*(targetY - y));
        // t = distance/((Flywheel.getAngularVelocity() * 72) * Math.cos(hoodAngle));

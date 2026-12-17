@@ -43,7 +43,7 @@ public class Pitch {
         switch (state){
             case GOING_SHOOT:
             case GOING_IDLE:
-                if (servo.getPosition() == state.position) state = state.nextState;
+                if (currentPos == state.position) state = state.nextState;
                 break;
         }
     }
