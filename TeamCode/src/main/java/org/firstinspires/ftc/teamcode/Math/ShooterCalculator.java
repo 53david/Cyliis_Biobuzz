@@ -1,8 +1,11 @@
 package org.firstinspires.ftc.teamcode.Math;
 
+import static org.firstinspires.ftc.teamcode.Wrappers.Hardware.pp;
+
 import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.Components.Shooter.Flywheel;
 import org.firstinspires.ftc.teamcode.Components.Shooter.Turret;
 import org.firstinspires.ftc.teamcode.Wrappers.Odo;
@@ -53,8 +56,7 @@ public class ShooterCalculator {
 
     };
     public double targetX = 0,targetY = 0;
-    double hoodAngle = 0;
-    public static double ax = 0, ay = 0, t = 0.275,lt = 0,distance = 1,x,y;
+    public static double ax = 0, ay = 0, t = 0.3,lt = 0,distance = 1,x,y;
     public ShooterCalculator(){
         timer = new ElapsedTime();
         timer.startTime();
@@ -71,8 +73,8 @@ public class ShooterCalculator {
         targetX = Turret.getTargetX();
         targetY = Turret.getTargetY();
 
-        x = Odo.x + (Odo.xRobotVelocity * t) ;//+ (ax * (t * t)/2);
-        y = Odo.y + (Odo.yRobotVelocity * t) ;//+ (ay * (t * t)/2);
+        x = pp.getPosX(DistanceUnit.MM) + pp.getVelX(DistanceUnit.MM) * t;
+        y = pp.getPosY(DistanceUnit.MM) + pp.getVelY(DistanceUnit.MM) * t;
 
         distance = Math.sqrt((targetX - x)*(targetX - x) + (targetY - y)*(targetY - y));
        // t = distance/((Flywheel.getAngularVelocity() * 72) * Math.cos(hoodAngle));

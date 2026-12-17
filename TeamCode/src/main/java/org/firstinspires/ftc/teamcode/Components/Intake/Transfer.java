@@ -11,8 +11,8 @@ import org.firstinspires.ftc.teamcode.Wrappers.Hardware;
 @Config
 public class Transfer {
     public DcMotorEx motor;
-
-    public static double intakePower = 1, reversePower = -1, shootPower = 0.62, idlePower = 0;
+    private double q = 0;
+    public static double intakePower = 1, reversePower = -1, shootPower = 0.65, idlePower = 0;
     public static double Ks = 0;
     public enum State{
         ACTIVE(intakePower),

@@ -18,6 +18,7 @@ import org.firstinspires.ftc.teamcode.Components.Chassis.Chassis;
 import org.firstinspires.ftc.teamcode.Components.Intake.Ramp;
 import org.firstinspires.ftc.teamcode.Components.Intake.Intake;
 import org.firstinspires.ftc.teamcode.Components.Intake.Storage;
+import org.firstinspires.ftc.teamcode.Components.Shooter.Flywheel;
 import org.firstinspires.ftc.teamcode.Components.Shooter.Shooter;
 import org.firstinspires.ftc.teamcode.Math.ShooterCalculator;
 import org.firstinspires.ftc.teamcode.Wrappers.Hardware;
@@ -108,6 +109,7 @@ public class TeleOp extends LinearOpMode {
                 telemetry.addData("Shoot2Current", shooter.flyWheel.shoot2.getCurrent(CurrentUnit.AMPS));
                 telemetry.addData("TransferCurrent", intake.transfer.motor.getCurrent(CurrentUnit.AMPS));
                 telemetry.addData("IntakeCurrent", intake.activeIntake.motor.getCurrent(CurrentUnit.AMPS));
+                telemetry.addData("MOTOR_SHOOTER_POWER" , Flywheel.rpm);
                 telemetry.update();
 
         }

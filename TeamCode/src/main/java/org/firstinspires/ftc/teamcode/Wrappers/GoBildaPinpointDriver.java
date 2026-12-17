@@ -97,11 +97,11 @@ public class GoBildaPinpointDriver extends I2cDeviceSynchDevice<I2cDeviceSynchSi
         return "goBILDA® Pinpoint Odometry Computer";
     }
 
-    public float getxAcceleration() {
+    public float getXAcceleration() {
         return xAcceleration;
     }
 
-    public float getyAcceleration() {
+    public float getYAcceleration() {
         return yAcceleration;
     }
 

@@ -12,10 +12,10 @@ import org.firstinspires.ftc.teamcode.Wrappers.Hardware;
 @Config
 public class Hood {
     ServoImplEx servo;
-    public static double minPos = 0.32,offset = 0;
-    public static double k =0;
+    public static double minPos = 0.15,offset = 0.12;
+    public static double k = 0;
     public static double x = 0.12;
-    public static double idlePos = 0.12,shootPos = 0, pos = 0.25,maxPos = 0.6;
+    public static double idlePos = 0.12,shootPos = 0, pos = 0.15,maxPos = 0.56;
     public enum State{
         PAUSE(pos),
         IDLE(idlePos),

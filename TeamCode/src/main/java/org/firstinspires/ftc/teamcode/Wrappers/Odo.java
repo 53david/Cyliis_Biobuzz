@@ -10,6 +10,7 @@ import com.acmerobotics.dashboard.config.Config;
 
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
+import org.firstinspires.ftc.robotcore.external.navigation.UnnormalizedAngleUnit;
 import org.firstinspires.ftc.teamcode.Components.Shooter.Turret;
 import org.firstinspires.ftc.teamcode.Math.LowPassFilter;
 
@@ -17,7 +18,7 @@ import java.lang.Math;
 
 @Config
 public class Odo {
-    public static double heading,x ,y, xVelocity, yVelocity, predictedX, predictedY,offsetX = 0,offsetY = 0,prevX = 0, prevY = 0, prevVelX = 0, prevVelY = 0;
+    public static double heading,x ,y, xVelocity, yVelocity, predictedX, predictedY,offsetX = 0,offsetY = 0,prevX = 0, prevY = 0, prevVelX = 0, prevVelY = 0,angularVelocity = 0;
     public Odo(){
         pp.setEncoderDirections(GoBildaPinpointDriver.EncoderDirection.REVERSED , org.firstinspires.ftc.teamcode.Wrappers.GoBildaPinpointDriver.EncoderDirection.FORWARD);
         pp.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
@@ -89,6 +90,7 @@ public class Odo {
     }
     public void update(){
         pp.update();
+        angularVelocity = pp.getHeadingVelocity(UnnormalizedAngleUnit.RADIANS);
         heading=pp.getHeading(RADIANS);
         x=pp.getPosX(MM) + offsetX;
         y=pp.getPosY(MM) + offsetY;

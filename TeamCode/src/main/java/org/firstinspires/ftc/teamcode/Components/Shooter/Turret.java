@@ -1,11 +1,16 @@
 package org.firstinspires.ftc.teamcode.Components.Shooter;
 
+import static org.firstinspires.ftc.teamcode.Wrappers.Hardware.pp;
+
 import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.PwmControl;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.ServoImplEx;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.UnnormalizedAngleUnit;
+import org.firstinspires.ftc.teamcode.Math.LowPassFilter;
 import org.firstinspires.ftc.teamcode.Math.ShooterCalculator;
 import org.firstinspires.ftc.teamcode.Wrappers.Hardware;
 import org.firstinspires.ftc.teamcode.Wrappers.Odo;
@@ -13,8 +18,9 @@ import org.firstinspires.ftc.teamcode.Wrappers.Odo;
 @Config
 public class Turret {
     public static double x = 0;
+    public static double k = 0.035;
     ServoImplEx servo1,servo2;
-    public static double minAngleLimit = 0.058, maxAngleLimit = 0.946;
+    public static double minAngleLimit = 0.058, maxAngleLimit = 0.937;
     public static double redX = 1200,redY = -1300;
     public static double offsetUpX = 850, offsetDownX = 0;
     public static double offsetUpY = 0, offsetDownY = 0;
@@ -52,10 +58,10 @@ public class Turret {
 
     }
     public void update() {
+        updateState();
         updateTargetPos();
         updateAngle();
         updateServosPosition();
-        updateState();
 
     }
 
@@ -66,16 +72,16 @@ public class Turret {
             return;
         }
         rAngle = targetAngle;
-        rAngle -= Odo.heading;
+        rAngle -= pp.getHeading(AngleUnit.RADIANS);
         rAngle = normalizeRadians(rAngle);
         rAngle /= maxAngle;
         rAngle += minAngleLimit;
         targetPosition = rAngle;
 
-        targetPosition = Math.max(minAngleLimit + 0.025, targetPosition);
+        targetPosition = Math.max(minAngleLimit, targetPosition);
         targetPosition = Math.min(maxAngleLimit, targetPosition);
 
-        if(Math.abs(prevPosition-targetPosition)>0.5 && timer.seconds()>0.25){timer.reset();
+        if(Math.abs(prevPosition-targetPosition)>0.5 && timer.seconds()>0.35){timer.reset();
         servo1.setPosition(targetPosition + x);
         servo2.setPosition(targetPosition - x);
         }
